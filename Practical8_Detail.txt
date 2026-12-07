@@ -1,0 +1,123 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 8 — DETAILED EXPLANATION
+
+Title: Basic Linux Command-Line Operations for File Management
+
+
+AIM
+To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing, and obtaining command help through the terminal.
+
+THEORY
+The Linux command line provides a text-based interface for managing files and directories. Commands such as mkdir, touch, cp, mv and rm create, copy, move, rename and remove items. Commands including cd and pwd support directory navigation, while cat and wc display and count file contents. The find command searches directory trees. Linux also provides help options and manual pages, and utilities such as file, stat, du and df report file and storage information.
+1. Creating the Experiment 8 working directory
+The FCS folder was opened, a separate directory for Experiment 8 was created, and pwd was used to verify the working location.
+cd ~/FCS
+mkdir -p Experiment8
+cd Experiment8
+pwd
+Figure 1: Creating the Experiment8 directory and verifying its location.
+2. Creating directories and an empty file
+Two directories named Documents and Backup were created. The touch command created notes.txt, and ls options displayed the directory contents and detailed listing.
+mkdir -v Documents
+mkdir -v Backup
+touch notes.txt
+ls -l
+ls -la
+Figure 2: Creating Documents, Backup and notes.txt, then listing the directory contents.
+3. Navigating between directories
+The cd command was used to enter Documents, return to the parent directory, enter Backup and finally return to the home directory. The pwd command verified each location.
+cd Documents
+pwd
+cd ..
+cd Backup
+pwd
+cd ~
+pwd
+Figure 3: Demonstrating directory navigation with cd and verifying paths with pwd.
+4. Writing and viewing file contents
+Text was written to notes.txt using the redirection operator > and appended using >>. The cat command displayed the contents, cat -n added line numbers, and wc -l counted the lines.
+cd ~/FCS/Experiment8
+echo "Linux File Management Practical" > notes.txt
+echo "Learning basic Linux commands." >> notes.txt
+cat notes.txt
+cat -n notes.txt
+wc -l notes.txt
+Figure 4: Writing, appending, viewing and counting lines in notes.txt.
+5. Copying, moving and renaming files
+The cp command copied notes.txt into Documents. The original file was moved into Backup with mv and then renamed to renamed_notes.txt. Directory listings were used to verify each operation.
+cp notes.txt Documents/
+ls -l Documents/
+mv notes.txt Backup/
+ls -l Backup/
+mv Backup/notes.txt renamed_notes.txt
+ls -l
+Figure 5: Copying notes.txt, moving it to Backup and renaming it.
+6. Removing files and an empty directory
+The rm command removed the renamed file and the copied file. After Documents became empty, rmdir removed that directory. The final ls -la listing showed the remaining Backup directory.
+rm -v renamed_notes.txt
+ls -l
+rm -v Documents/notes.txt
+rmdir -v Documents
+ls -la
+Figure 6: Removing files and deleting the now-empty Documents directory.
+7. Searching for files and directories
+The find command searched for directories up to two levels deep, regular files and text files. The recursive ls -R command displayed the remaining directory structure.
+find . -maxdepth 2 -type d -print
+find . -type f -print
+find . -name "*.txt"
+ls -R
+Figure 7: Searching for directories and files with find and listing recursively.
+8. Obtaining command help and manual information
+The --help option displays command usage and options. The head command limited the output so the relevant help text could be captured in a practical screenshot.
+ls --help | head -10
+pwd --help | head -10
+Figure 8: Viewing shortened help output for ls and pwd.
+8. Obtaining command help and manual information (continued)
+The man command displayed the ls manual page, help cd displayed help for the shell built-in cd command, and whatis returned a one-line description of ls.
+man ls | head -10
+help cd | head -15
+whatis ls
+Figure 9: Viewing the ls manual, built-in cd help and the whatis description.
+9. Inspecting file and filesystem information
+The file command identified Backup as a directory. stat displayed metadata and timestamps, du reported directory disk usage, and df displayed available filesystem space.
+file Backup
+stat Backup
+du -sh Backup
+df -h .
+Figure 10: Inspecting directory type, metadata, disk usage and filesystem space.
+10. Changing and restoring directory permissions
+The ls -ld command displayed Backup permissions. chmod 700 restricted access to the owner, and chmod 755 restored owner read/write/execute permissions with read/execute permissions for group and others.
+ls -ld Backup
+chmod 700 Backup
+ls -ld Backup
+chmod 755 Backup
+ls -ld Backup
+Figure 11: Changing Backup permissions to 700 and restoring them to 755.
+11. Final directory verification
+The find, ls, pwd and du commands were used for a final check of the directory structure, remaining entries, current path and total directory usage.
+find . -maxdepth 2 -type d -print
+ls -la
+pwd
+du -sh .
+Figure 12: Final verification of the Experiment8 directory and its disk usage.
+
+STEPS
+1. Created the Experiment8 working directory and verified its path.
+2. Created Documents and Backup directories and an empty notes.txt file.
+3. Navigated between directories using cd and verified locations using pwd.
+4. Wrote and appended text to notes.txt, displayed its contents and counted its lines.
+5. Copied, moved and renamed files using cp and mv.
+6. Removed files using rm and deleted an empty directory using rmdir.
+7. Searched for files and directories using find and displayed the directory tree using ls -R.
+8. Obtained command usage and documentation using --help, man, help and whatis.
+9. Inspected directory metadata and storage information using file, stat, du and df.
+10. Changed directory permissions using chmod and restored the original 755 permission setting.
+11. Verified the final directory structure, working path and disk usage.
+
+PROGRAM OUTPUT
+The Experiment8 directory and its subdirectories were created successfully. File creation, writing, appending, viewing, copying, moving, renaming and deletion operations were demonstrated. Directory navigation and file searching commands returned the expected paths and listings. Help and manual commands displayed documentation. File metadata and disk usage were inspected, and Backup permissions were changed to 700 and restored to 755. The final working directory was /home/simrat/FCS/Experiment8.
+
+RESULT
+Successfully learned and executed basic Linux command-line operations for file management, directory navigation, file viewing, searching, permission management and obtaining command help.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

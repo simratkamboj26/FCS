@@ -1,0 +1,112 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 6 — DETAILED EXPLANATION
+
+Title: Linux Memory Management
+
+
+AIM
+To study Linux memory-management commands, understand memory statistics, demonstrate dynamic memory allocation using malloc() and sbrk(), and analyse how memory is allocated and utilized by running processes.
+
+THEORY
+Memory management in Linux involves tracking physical memory, virtual memory, and the memory used by individual processes. The free and vmstat commands report system memory statistics. In C, malloc() dynamically allocates memory from the heap and free() releases it. The sbrk() interface changes the program's data-segment break. Process memory information can also be examined through the /proc filesystem.
+1. Creating the Experiment 6 working directory
+A separate directory was created for this practical. The pwd command verified its location.
+cd ~/FCS
+mkdir -p Experiment6
+cd Experiment6
+pwd
+Figure 1: Creating the Experiment6 directory and verifying the working path.
+2. Viewing memory usage using free
+The free command displays total, used and available memory, including swap. Its options present the values in different units or refresh the statistics at a fixed interval.
+free
+free -h
+free -m
+free -g
+free -s 2
+The periodic display was stopped using Ctrl+C after observing multiple updates.
+Figure 2: Displaying memory statistics in default, human-readable, MB and GB formats, and periodic updates.
+3. Monitoring virtual memory statistics using vmstat
+The vmstat command reports process, memory, swap, input/output, system and CPU statistics. The -s option displays a summary, -a reports active and inactive memory, and interval/count arguments control repeated sampling.
+vmstat
+vmstat -s
+vmstat -a
+vmstat 2 3
+Figure 3: Viewing virtual-memory statistics, the memory summary, active/inactive memory and three timed samples.
+4. Dynamic memory allocation using malloc()
+The malloc() function allocates a requested number of bytes dynamically and returns a pointer to the allocated block. The program checks for a NULL pointer before using the memory. After storing and displaying five integer values, free() releases the block.
+nano malloc_demo.c
+The following C program was entered in the editor:
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+int *ptr, n, i;
+printf("Enter number of elements: ");
+scanf("%d", &n);
+ptr = (int *)malloc(n * sizeof(int));
+if (ptr == NULL) { printf("Memory allocation failed!"); return 1; }
+for (i = 0; i < n; i++) ptr[i] = (i + 1) * 10;
+printf("Allocated memory successfully.\n");
+for (i = 0; i < n; i++) printf("%d ", ptr[i]);
+free(ptr);
+printf("\nMemory released successfully.\n");
+return 0;
+}
+Figure 4: The malloc_demo.c program entered in the Nano editor.
+4. Dynamic memory allocation using malloc() (continued)
+The source file was compiled with GCC and executed. The input value 5 requested space for five integers.
+gcc malloc_demo.c -o malloc_demo
+./malloc_demo
+Figure 5: Successful compilation and execution of malloc_demo.c with five integer elements.
+5. Changing the program break using sbrk()
+The sbrk() system call interface changes the program break, which marks the end of the process data segment. Calling sbrk(0) obtains the current break. The program then requests an increase of 4096 bytes and obtains the break again to show the change.
+nano sbrk_demo.c
+The following C program was entered:
+#include <stdio.h>
+#include <unistd.h>
+int main() {
+void *initial, *after;
+initial = sbrk(0);
+printf("Initial program break: %p\n", initial);
+sbrk(4096);
+after = sbrk(0);
+printf("Program break after allocation: %p\n", after);
+return 0;
+}
+Figure 6: The sbrk_demo.c program showing the initial and updated program break.
+gcc sbrk_demo.c -o sbrk_demo
+./sbrk_demo
+Figure 7: Successful compilation and execution showing the changed program break.
+6. Analysing memory usage of running processes
+Linux exposes system and process information through the /proc virtual filesystem. RSS (Resident Set Size) indicates the resident physical memory used by a process, while VSZ (Virtual Memory Size) represents its virtual address-space size. The following commands inspect memory-consuming processes, system memory and the current shell.
+ps aux --sort=-%mem | head -10
+ps -o pid,comm,rss,vsz,%mem -p $$
+cat /proc/meminfo | head -15
+cat /proc/$$/status | grep -E 'Name|VmSize|VmRSS|VmData'
+Figure 8: Inspecting process memory use, RSS and VSZ, system memory information and shell memory status.
+7. Analysing memory allocation and utilization
+A C program was created to allocate one million integers dynamically. It reads VmRSS from /proc/self/status before allocation and after allocating and touching the memory with memset(). Reading /proc/self/status directly ensures that the measurement belongs to the program itself. The allocated memory is then released with free().
+nano memory_analysis.c
+The corrected program uses fopen(), fgets() and strncmp() to read the VmRSS line from /proc/self/status.
+Figure 9: Corrected memory_analysis.c program reading its own resident memory information.
+The program was compiled and executed to compare resident memory before and after dynamic allocation.
+gcc memory_analysis.c -o memory_analysis
+./memory_analysis
+Figure 10: Output showing VmRSS before allocation, after touching 4,000,000 allocated bytes, and successful memory release.
+In this run, VmRSS increased from 1620 KB before allocation to 5720 KB after the allocated memory was written. The observed increase demonstrates that touching the allocated pages made them resident. The exact VmRSS values can vary between runs.
+
+STEPS
+1. Created the Experiment6 directory and verified the working path using pwd.
+2. Used free with different options to view memory and swap statistics in multiple units and at timed intervals.
+3. Used vmstat to inspect process, memory, swap, I/O and CPU statistics.
+4. Wrote and executed a C program using malloc() to allocate an array of integers and free() to release it.
+5. Wrote and executed a C program using sbrk() to display the program break before and after a 4096-byte increment.
+6. Inspected process and system memory using ps, /proc/meminfo and /proc/<PID>/status.
+7. Measured the program's resident memory before and after dynamically allocating and touching memory, then released the allocation.
+
+PROGRAM OUTPUT
+The free command displayed total, used, free, shared, buffer/cache and available memory. vmstat displayed virtual-memory, process, swap, I/O and CPU statistics. The malloc_demo program successfully allocated memory for five integers, displayed 10, 20, 30, 40 and 50, and released the allocated block. The sbrk_demo program displayed the initial program break and the changed break after requesting 4096 bytes. The process-inspection commands displayed memory statistics for running processes and the system. The corrected memory_analysis program reported VmRSS of 1620 KB before allocation and 5720 KB after allocating and touching 4,000,000 bytes, followed by successful release of the allocated memory.
+
+RESULT
+Successfully studied Linux memory-management commands and statistics, demonstrated dynamic memory allocation using malloc() and sbrk(), and analysed memory utilization by running processes through process information and the /proc filesystem.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

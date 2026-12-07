@@ -1,0 +1,107 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 2 — DETAILED EXPLANATION
+
+Title: Basic Commands of Linux OS
+
+
+AIM
+To study and execute basic Linux commands used for directory navigation, file manipulation, viewing file contents, and obtaining information about commands through their location, short description and manual pages.
+
+THEORY
+Linux provides a command-line interface that allows users to interact with files, directories and system utilities. Commands are entered in the terminal and are executed by the shell. This practical demonstrates commonly used Linux commands for navigation, file handling and command help.
+1. Directory creation and current location
+The mkdir command creates a directory. The -p option creates the parent directories if they do not already exist. The cd command changes the current working directory, while pwd displays the absolute path of the current directory. A separate working directory named Experiment2 was created for this practical.
+mkdir -p ~/FCS/Experiment2
+cd ~/FCS/Experiment2
+pwd
+Figure 1: Creating the Experiment2 directory and verifying its path.
+2. Listing files and directories using ls
+The ls command displays the names of files and directories in the current location. The -l option displays a detailed listing, -a includes hidden files, and -la combines both options to show detailed information including hidden entries.
+ls
+ls -l
+ls -a
+ls -la
+Figure 2: Using ls with normal, long and hidden-file listing options.
+3. Navigating between directories using cd
+The cd command is used to move from one directory to another. The command cd .. moves one level up to the parent directory. The pwd command was used before and after navigation to verify the current location. The user then returned to the Experiment2 directory.
+cd ..
+pwd
+cd Experiment2
+pwd
+Figure 3: Moving to the parent directory and returning to Experiment2.
+4. Creating sample files
+The echo command displays text in the terminal. When its output is redirected using the greater-than symbol (>), the text is written to a file. Two sample text files were created to demonstrate file manipulation and viewing commands.
+echo "This is the first sample file." > file1.txt
+echo "This is the second sample file." > file2.txt
+ls -l
+Figure 4: Creating two sample files and listing them.
+5. Copying files using cp
+The cp command copies a file from a source name to a destination name. In this practical, file1.txt was copied to a new file named copy1.txt. The ls -l command verified that both the original and copied files existed, and cat displayed the copied file's contents.
+cp file1.txt copy1.txt
+ls -l
+cat copy1.txt
+Figure 5: Copying file1.txt and verifying the copied file.
+6. Moving and renaming files using mv
+The mv command moves a file to another location or renames it. Here, file2.txt was renamed to renamed_file.txt. The directory listing confirmed the new filename, and cat verified that the file contents remained unchanged.
+mv file2.txt renamed_file.txt
+ls -l
+cat renamed_file.txt
+Figure 6: Renaming file2.txt to renamed_file.txt using mv.
+7. Removing files using rm
+The rm command removes files from a directory. The copied file copy1.txt was deleted, while the original file1.txt and renamed_file.txt were retained. The ls -l command verified the remaining files, and cat confirmed that the original file was still readable.
+rm copy1.txt
+ls -l
+cat file1.txt
+Figure 7: Removing the copied file and verifying the remaining files.
+8. Viewing file contents using cat
+The cat command displays the contents of one or more files in the terminal. It can also display multiple files consecutively when more than one filename is supplied. The practical displayed each sample file separately and then displayed both files using a single command.
+cat file1.txt
+cat renamed_file.txt
+cat file1.txt renamed_file.txt
+Figure 8: Displaying individual files and combining their output with cat.
+9. Viewing files page by page using less
+The less command opens a file in an interactive viewer and allows the user to read its contents page by page. The Space key moves forward, b moves backward, and q exits the viewer. The file was opened using less and its contents were viewed in the terminal.
+less file1.txt
+Figure 9: Viewing file1.txt in the less interactive viewer.
+After viewing the file, the q key was pressed to exit the less viewer and return to the shell prompt.
+Figure 10: Returning to the terminal after using less.
+10. Locating commands using whereis
+The whereis command searches for the binary executable, source files and manual-page files associated with a command. It was used with ls, gcc and mkdir to display their available locations.
+whereis ls
+whereis gcc
+whereis mkdir
+Figure 11: Locating the ls, gcc and mkdir command files using whereis.
+11. Displaying short descriptions using whatis
+The whatis command displays a brief, one-line description of a command from the manual database. It was used to obtain descriptions of ls, cp, mkdir and rm.
+whatis ls
+whatis cp
+whatis mkdir
+whatis rm
+Figure 12: Displaying short command descriptions using whatis.
+12. Reading manual pages using man
+The man command opens the detailed manual page for a Linux command. A manual page generally contains the command name, synopsis, description and available options. The manual for ls was opened using man ls. The q key was used to exit the manual and return to the terminal.
+man ls
+Figure 13: The ls manual page opened using man.
+Figure 14: Exiting the manual page and returning to the terminal.
+
+STEPS
+1. Created the Experiment2 working directory and verified its location using pwd.
+2. Used ls with -l, -a and -la options to list files and hidden entries.
+3. Navigated to the parent directory and returned using cd.
+4. Created two sample text files using echo and output redirection.
+5. Copied file1.txt to copy1.txt using cp and verified the copied file.
+6. Renamed file2.txt to renamed_file.txt using mv and checked its contents.
+7. Deleted copy1.txt using rm and verified that the remaining files were intact.
+8. Displayed file contents using cat, including multiple files in one command.
+9. Opened file1.txt using less and exited the viewer using q.
+10. Located command files using whereis.
+11. Displayed short command descriptions using whatis.
+12. Opened and reviewed the ls manual page using man ls, then exited using q.
+
+PROGRAM OUTPUT
+The Linux commands executed successfully. Directory navigation was verified using pwd. The ls command displayed directory contents in normal, detailed and hidden-file formats. The cp command created a copy of a file, mv renamed a file, and rm deleted the selected copy. The cat command displayed file contents, while less opened an interactive file viewer. The whereis command located command-related files, whatis displayed short descriptions, and man opened the detailed manual page for ls.
+
+RESULT
+Successfully executed and studied basic Linux commands for directory navigation, file listing, file copying, renaming and deletion, file viewing, locating commands, displaying command descriptions and accessing manual pages.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

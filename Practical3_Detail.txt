@@ -1,0 +1,68 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 3 — DETAILED EXPLANATION
+
+Title: Directory-Oriented Commands in Linux (cd, pwd and mkdir)
+
+
+AIM
+To study and execute directory-oriented Linux commands, including pwd, cd and mkdir, and understand their commonly used options for displaying the current directory, navigating between directories, creating directories and setting directory permissions.
+
+THEORY
+Linux organizes files and folders in a hierarchical directory structure. Directory-oriented commands help users identify their current location, move between directories and create new directories. The pwd command prints the working directory, cd changes the current directory, and mkdir creates directories. Options such as -L and -P with pwd, -v and -p with mkdir, and -m with mkdir provide additional control over these operations.
+1. Creating the Experiment3 working directory
+The cd command changes the current working directory. The mkdir -p command creates the requested directory and any missing parent directories. The pwd command displays the absolute path of the current working directory. A separate directory named Experiment3 was created for this practical.
+cd ~/FCS
+mkdir -p Experiment3
+cd Experiment3
+pwd
+Figure 1: Creating the Experiment3 directory and verifying its location.
+2. Displaying directory paths and creating directories
+The pwd -L option displays the logical current working directory, while pwd -P displays its physical path. The mkdir -v option prints a message when a directory is created. The -p option creates parent directories as needed and does not report an error if the directory already exists. The ls -la command displays directory entries, including hidden entries, in long format.
+pwd -L
+pwd -P
+mkdir -v TestFolder
+mkdir -pv ParentFolder/ChildFolder
+ls -la
+Figure 2: Using pwd options and creating directories with mkdir -v and mkdir -pv.
+3. Navigating through directories using cd
+The cd command can navigate into a subdirectory, move to the parent directory, or return to the previous working directory. The command cd .. moves one level up, while cd - switches to the previous working directory. An absolute path can be used to return directly to a known directory. The pwd command verifies the location after each navigation operation.
+cd ParentFolder/ChildFolder
+pwd
+cd ..
+pwd
+cd -
+pwd
+cd ~/FCS/Experiment3
+pwd
+Figure 3: Navigating into a child directory, moving to its parent, switching to the previous directory and returning to Experiment3.
+4. Creating directories with specified permissions
+The mkdir -m option creates a directory with the specified permission mode. Permission mode 755 gives the owner read, write and execute permissions, while group members and others receive read and execute permissions. Mode 700 gives the owner full permissions and denies permissions to group members and others. The ls -ld command displays information about the named directories themselves, including their permission bits.
+mkdir -m 755 PermissionFolder
+mkdir -m 700 PrivateFolder
+ls -ld PermissionFolder PrivateFolder
+pwd
+Figure 4: Creating directories with permission modes 755 and 700 and verifying their permissions.
+5. Verifying the directory structure and permissions
+The find command searches the directory hierarchy and can be restricted to a specified depth. The -type d option selects directories, while -maxdepth 3 limits how many directory levels are displayed. The ls -ld command then displays the permissions and details of each directory created during the practical.
+find . -maxdepth 3 -type d -print
+ls -ld TestFolder ParentFolder ParentFolder/ChildFolder PermissionFolder PrivateFolder
+Figure 5: Verifying the created directory hierarchy and directory permissions.
+
+STEPS
+1. Changed to the FCS directory, created Experiment3 and verified the working directory using pwd.
+2. Used pwd -L and pwd -P to display the logical and physical working directory paths.
+3. Created TestFolder using mkdir -v and created ParentFolder/ChildFolder using mkdir -pv.
+4. Used ls -la to inspect the directory entries.
+5. Navigated into the nested directory using cd, moved to its parent using cd .., and switched to the previous directory using cd -.
+6. Returned to the Experiment3 directory using its absolute path and verified the location using pwd.
+7. Created PermissionFolder with mode 755 and PrivateFolder with mode 700 using mkdir -m.
+8. Verified directory permissions using ls -ld.
+9. Displayed the directory hierarchy using find and checked the final directory permissions.
+
+PROGRAM OUTPUT
+The directory-oriented Linux commands executed successfully. The Experiment3 working directory was created and verified using pwd. The pwd -L and pwd -P options displayed the logical and physical paths. The mkdir command created individual and nested directories using the -v and -p options. The cd command was used to navigate into child directories, move to a parent directory and return to the previous directory. Directories were also created with permission modes 755 and 700 using mkdir -m. The find and ls -ld commands verified the directory structure and permissions.
+
+RESULT
+Successfully executed and studied the Linux directory-oriented commands pwd, cd and mkdir, including their options for displaying directory paths, navigating the directory hierarchy, creating nested directories and assigning directory permissions.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

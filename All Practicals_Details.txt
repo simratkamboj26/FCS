@@ -1,0 +1,1159 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+COMBINED PRACTICAL DETAILS — EXPERIMENTS 1–13
+
+========================================================================
+EXPERIMENT 1
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 1 — DETAILED EXPLANATION
+
+Title: Linux Installation, GCC Compilation, Makefile and File Timestamping
+
+
+AIM
+To verify the Linux environment, understand and use the GCC compiler, demonstrate the stages of C program compilation and execution, automate compilation using a Makefile, and view and modify file timestamps using Linux commands.
+
+THEORY
+Linux is an open-source, Unix-like operating system commonly used for programming and system administration. The practical was performed in Ubuntu running inside Oracle VirtualBox. The terminal provides a command-line interface for entering commands and managing files and programs.
+1. Verification of Linux and development tools
+The lsb_release -a command displays the installed Ubuntu distribution and release. The gcc --version command verifies the GNU Compiler Collection (GCC), while make --version checks the GNU Make utility. The environment used for this practical reported Ubuntu 26.04.1 LTS, GCC 15.2.0 and GNU Make 4.4.1.
+lsb_release -a
+gcc --version
+make --version
+Figure 1: Verification of Ubuntu, GCC and GNU Make versions.
+2. GCC compilation stages
+GCC converts a C source program into an executable file through four main stages. Preprocessing expands header files and macros; compilation translates the preprocessed source into assembly language; assembly converts assembly instructions into an object file; and linking combines object code with required libraries to produce an executable.
+A C source file named hello.c was created. The following commands demonstrate the compilation stages:
+gcc -E hello.c -o hello.i
+gcc -S hello.i -o hello.s
+gcc -c hello.s -o hello.o
+gcc hello.o -o hello
+The generated executable was run using ./hello. The program displayed a welcome message and confirmed successful GCC compilation.
+Figure 2: GCC compilation stages and execution of the C program.
+The generated files were checked using the ls -lh command. The listing showed the source, preprocessed, assembly, object and executable files.
+Figure 3: Listing of the generated compilation files.
+3. Makefile and automatic compilation
+GNU Make is a build automation utility. It reads build instructions from a file named Makefile and executes the required commands according to dependencies. In this practical, the Makefile contained targets to build the program, run it and remove generated files. The commands make, make run and make clean were used. After cleaning, make was executed again to demonstrate automatic rebuilding.
+make
+make run
+make clean
+Figure 4: Makefile creation and build, run and clean operations.
+After cleaning the generated executable, make rebuilt the program and make run executed it. The final directory listing confirmed the source file, Makefile and executable.
+Figure 5: Successful automatic rebuilding and execution using Make.
+4. File timestamps in Linux
+Linux maintains timestamps for files. Access time (atime) indicates the last time a file was accessed; modification time (mtime) indicates the last time its contents were modified; and change time (ctime) records the last change to file metadata. The stat command displays these timestamps. A sample file named timestamp.txt was created and populated with text.
+touch timestamp.txt
+echo "FCS Timestamp Practical" > timestamp.txt
+stat timestamp.txt
+Figure 6: Initial timestamp information displayed using stat.
+5. Changing the access timestamp
+The touch command with the -a option changes the access timestamp. The -t option specifies the date and time in the format YYYYMMDDhhmm.ss. In this experiment, the access timestamp was set to 25 November 2025 at 19:00:00 and then checked using stat.
+touch -a -t 202511251900.00 timestamp.txt
+stat timestamp.txt
+Figure 7: Updated access timestamp verified using stat.
+6. Changing the modification timestamp
+The -m option of touch changes the modification timestamp. The modification time was set to 25 November 2025 at 19:30:00. The stat command was used again to verify the updated access and modification timestamps. The change timestamp is updated automatically by Linux when file metadata changes.
+touch -m -t 202511251930.00 timestamp.txt
+stat timestamp.txt
+Figure 8: Updated modification timestamp verified using stat.
+7. Final file verification
+The cat command displays the contents of a text file, while ls -l displays its file listing and basic details. These commands were used for the final verification of timestamp.txt.
+cat timestamp.txt
+ls -l timestamp.txt
+Figure 9: Final verification of file contents and file listing.
+
+STEPS
+1. Started the Ubuntu virtual machine and opened the Terminal.
+2. Verified the Ubuntu version, GCC compiler and GNU Make utility.
+3. Created the working directory and the C source file hello.c.
+4. Performed preprocessing, compilation, assembly and linking using GCC.
+5. Executed the generated C program and checked the generated files.
+6. Created a Makefile and used make, make run and make clean to demonstrate build automation.
+7. Created timestamp.txt and displayed its timestamps using stat.
+8. Changed the access timestamp using touch -a and verified the result.
+9. Changed the modification timestamp using touch -m and verified the result.
+10. Displayed the final file contents and checked the file listing.
+
+PROGRAM OUTPUT
+The Linux environment and development tools were verified successfully. GCC generated the preprocessed file, assembly file, object file and executable. The C program displayed the following output:
+Hello! Welcome to Fundamentals of Computer Science.
+GCC compilation is successful.
+The Makefile successfully rebuilt and executed the program. The timestamp demonstration showed the access time as 2025-11-25 19:00:00 and the modification time as 2025-11-25 19:30:00. The final file content was “FCS Timestamp Practical”.
+
+RESULT
+Successfully verified the Ubuntu Linux environment, used GCC to demonstrate the stages of C program compilation and execution, automated the build process using a Makefile, and examined and modified file access and modification timestamps using Linux commands.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 2
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 2 — DETAILED EXPLANATION
+
+Title: Basic Commands of Linux OS
+
+
+AIM
+To study and execute basic Linux commands used for directory navigation, file manipulation, viewing file contents, and obtaining information about commands through their location, short description and manual pages.
+
+THEORY
+Linux provides a command-line interface that allows users to interact with files, directories and system utilities. Commands are entered in the terminal and are executed by the shell. This practical demonstrates commonly used Linux commands for navigation, file handling and command help.
+1. Directory creation and current location
+The mkdir command creates a directory. The -p option creates the parent directories if they do not already exist. The cd command changes the current working directory, while pwd displays the absolute path of the current directory. A separate working directory named Experiment2 was created for this practical.
+mkdir -p ~/FCS/Experiment2
+cd ~/FCS/Experiment2
+pwd
+Figure 1: Creating the Experiment2 directory and verifying its path.
+2. Listing files and directories using ls
+The ls command displays the names of files and directories in the current location. The -l option displays a detailed listing, -a includes hidden files, and -la combines both options to show detailed information including hidden entries.
+ls
+ls -l
+ls -a
+ls -la
+Figure 2: Using ls with normal, long and hidden-file listing options.
+3. Navigating between directories using cd
+The cd command is used to move from one directory to another. The command cd .. moves one level up to the parent directory. The pwd command was used before and after navigation to verify the current location. The user then returned to the Experiment2 directory.
+cd ..
+pwd
+cd Experiment2
+pwd
+Figure 3: Moving to the parent directory and returning to Experiment2.
+4. Creating sample files
+The echo command displays text in the terminal. When its output is redirected using the greater-than symbol (>), the text is written to a file. Two sample text files were created to demonstrate file manipulation and viewing commands.
+echo "This is the first sample file." > file1.txt
+echo "This is the second sample file." > file2.txt
+ls -l
+Figure 4: Creating two sample files and listing them.
+5. Copying files using cp
+The cp command copies a file from a source name to a destination name. In this practical, file1.txt was copied to a new file named copy1.txt. The ls -l command verified that both the original and copied files existed, and cat displayed the copied file's contents.
+cp file1.txt copy1.txt
+ls -l
+cat copy1.txt
+Figure 5: Copying file1.txt and verifying the copied file.
+6. Moving and renaming files using mv
+The mv command moves a file to another location or renames it. Here, file2.txt was renamed to renamed_file.txt. The directory listing confirmed the new filename, and cat verified that the file contents remained unchanged.
+mv file2.txt renamed_file.txt
+ls -l
+cat renamed_file.txt
+Figure 6: Renaming file2.txt to renamed_file.txt using mv.
+7. Removing files using rm
+The rm command removes files from a directory. The copied file copy1.txt was deleted, while the original file1.txt and renamed_file.txt were retained. The ls -l command verified the remaining files, and cat confirmed that the original file was still readable.
+rm copy1.txt
+ls -l
+cat file1.txt
+Figure 7: Removing the copied file and verifying the remaining files.
+8. Viewing file contents using cat
+The cat command displays the contents of one or more files in the terminal. It can also display multiple files consecutively when more than one filename is supplied. The practical displayed each sample file separately and then displayed both files using a single command.
+cat file1.txt
+cat renamed_file.txt
+cat file1.txt renamed_file.txt
+Figure 8: Displaying individual files and combining their output with cat.
+9. Viewing files page by page using less
+The less command opens a file in an interactive viewer and allows the user to read its contents page by page. The Space key moves forward, b moves backward, and q exits the viewer. The file was opened using less and its contents were viewed in the terminal.
+less file1.txt
+Figure 9: Viewing file1.txt in the less interactive viewer.
+After viewing the file, the q key was pressed to exit the less viewer and return to the shell prompt.
+Figure 10: Returning to the terminal after using less.
+10. Locating commands using whereis
+The whereis command searches for the binary executable, source files and manual-page files associated with a command. It was used with ls, gcc and mkdir to display their available locations.
+whereis ls
+whereis gcc
+whereis mkdir
+Figure 11: Locating the ls, gcc and mkdir command files using whereis.
+11. Displaying short descriptions using whatis
+The whatis command displays a brief, one-line description of a command from the manual database. It was used to obtain descriptions of ls, cp, mkdir and rm.
+whatis ls
+whatis cp
+whatis mkdir
+whatis rm
+Figure 12: Displaying short command descriptions using whatis.
+12. Reading manual pages using man
+The man command opens the detailed manual page for a Linux command. A manual page generally contains the command name, synopsis, description and available options. The manual for ls was opened using man ls. The q key was used to exit the manual and return to the terminal.
+man ls
+Figure 13: The ls manual page opened using man.
+Figure 14: Exiting the manual page and returning to the terminal.
+
+STEPS
+1. Created the Experiment2 working directory and verified its location using pwd.
+2. Used ls with -l, -a and -la options to list files and hidden entries.
+3. Navigated to the parent directory and returned using cd.
+4. Created two sample text files using echo and output redirection.
+5. Copied file1.txt to copy1.txt using cp and verified the copied file.
+6. Renamed file2.txt to renamed_file.txt using mv and checked its contents.
+7. Deleted copy1.txt using rm and verified that the remaining files were intact.
+8. Displayed file contents using cat, including multiple files in one command.
+9. Opened file1.txt using less and exited the viewer using q.
+10. Located command files using whereis.
+11. Displayed short command descriptions using whatis.
+12. Opened and reviewed the ls manual page using man ls, then exited using q.
+
+PROGRAM OUTPUT
+The Linux commands executed successfully. Directory navigation was verified using pwd. The ls command displayed directory contents in normal, detailed and hidden-file formats. The cp command created a copy of a file, mv renamed a file, and rm deleted the selected copy. The cat command displayed file contents, while less opened an interactive file viewer. The whereis command located command-related files, whatis displayed short descriptions, and man opened the detailed manual page for ls.
+
+RESULT
+Successfully executed and studied basic Linux commands for directory navigation, file listing, file copying, renaming and deletion, file viewing, locating commands, displaying command descriptions and accessing manual pages.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 3
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 3 — DETAILED EXPLANATION
+
+Title: Directory-Oriented Commands in Linux (cd, pwd and mkdir)
+
+
+AIM
+To study and execute directory-oriented Linux commands, including pwd, cd and mkdir, and understand their commonly used options for displaying the current directory, navigating between directories, creating directories and setting directory permissions.
+
+THEORY
+Linux organizes files and folders in a hierarchical directory structure. Directory-oriented commands help users identify their current location, move between directories and create new directories. The pwd command prints the working directory, cd changes the current directory, and mkdir creates directories. Options such as -L and -P with pwd, -v and -p with mkdir, and -m with mkdir provide additional control over these operations.
+1. Creating the Experiment3 working directory
+The cd command changes the current working directory. The mkdir -p command creates the requested directory and any missing parent directories. The pwd command displays the absolute path of the current working directory. A separate directory named Experiment3 was created for this practical.
+cd ~/FCS
+mkdir -p Experiment3
+cd Experiment3
+pwd
+Figure 1: Creating the Experiment3 directory and verifying its location.
+2. Displaying directory paths and creating directories
+The pwd -L option displays the logical current working directory, while pwd -P displays its physical path. The mkdir -v option prints a message when a directory is created. The -p option creates parent directories as needed and does not report an error if the directory already exists. The ls -la command displays directory entries, including hidden entries, in long format.
+pwd -L
+pwd -P
+mkdir -v TestFolder
+mkdir -pv ParentFolder/ChildFolder
+ls -la
+Figure 2: Using pwd options and creating directories with mkdir -v and mkdir -pv.
+3. Navigating through directories using cd
+The cd command can navigate into a subdirectory, move to the parent directory, or return to the previous working directory. The command cd .. moves one level up, while cd - switches to the previous working directory. An absolute path can be used to return directly to a known directory. The pwd command verifies the location after each navigation operation.
+cd ParentFolder/ChildFolder
+pwd
+cd ..
+pwd
+cd -
+pwd
+cd ~/FCS/Experiment3
+pwd
+Figure 3: Navigating into a child directory, moving to its parent, switching to the previous directory and returning to Experiment3.
+4. Creating directories with specified permissions
+The mkdir -m option creates a directory with the specified permission mode. Permission mode 755 gives the owner read, write and execute permissions, while group members and others receive read and execute permissions. Mode 700 gives the owner full permissions and denies permissions to group members and others. The ls -ld command displays information about the named directories themselves, including their permission bits.
+mkdir -m 755 PermissionFolder
+mkdir -m 700 PrivateFolder
+ls -ld PermissionFolder PrivateFolder
+pwd
+Figure 4: Creating directories with permission modes 755 and 700 and verifying their permissions.
+5. Verifying the directory structure and permissions
+The find command searches the directory hierarchy and can be restricted to a specified depth. The -type d option selects directories, while -maxdepth 3 limits how many directory levels are displayed. The ls -ld command then displays the permissions and details of each directory created during the practical.
+find . -maxdepth 3 -type d -print
+ls -ld TestFolder ParentFolder ParentFolder/ChildFolder PermissionFolder PrivateFolder
+Figure 5: Verifying the created directory hierarchy and directory permissions.
+
+STEPS
+1. Changed to the FCS directory, created Experiment3 and verified the working directory using pwd.
+2. Used pwd -L and pwd -P to display the logical and physical working directory paths.
+3. Created TestFolder using mkdir -v and created ParentFolder/ChildFolder using mkdir -pv.
+4. Used ls -la to inspect the directory entries.
+5. Navigated into the nested directory using cd, moved to its parent using cd .., and switched to the previous directory using cd -.
+6. Returned to the Experiment3 directory using its absolute path and verified the location using pwd.
+7. Created PermissionFolder with mode 755 and PrivateFolder with mode 700 using mkdir -m.
+8. Verified directory permissions using ls -ld.
+9. Displayed the directory hierarchy using find and checked the final directory permissions.
+
+PROGRAM OUTPUT
+The directory-oriented Linux commands executed successfully. The Experiment3 working directory was created and verified using pwd. The pwd -L and pwd -P options displayed the logical and physical paths. The mkdir command created individual and nested directories using the -v and -p options. The cd command was used to navigate into child directories, move to a parent directory and return to the previous directory. Directories were also created with permission modes 755 and 700 using mkdir -m. The find and ls -ld commands verified the directory structure and permissions.
+
+RESULT
+Successfully executed and studied the Linux directory-oriented commands pwd, cd and mkdir, including their options for displaying directory paths, navigating the directory hierarchy, creating nested directories and assigning directory permissions.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 4
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 4 — DETAILED EXPLANATION
+
+Title: Basic and User Status Commands in Linux
+
+
+AIM
+To study and execute basic Linux user-status and system-information commands, inspect user privileges and sessions, use built-in help and manual pages, view command history, and understand safe usage information for system operation commands.
+
+THEORY
+Linux provides terminal commands for checking the current user, user and group identifiers, logged-in sessions, terminal devices, kernel and host information, system uptime, memory usage, date and calendar. Administrative commands such as sudo and su allow authorized users to execute commands with another user's privileges. The help, history and man commands provide command assistance and access to previously executed commands. System operation utilities include reboot and clear; reboot can restart the machine, while clear clears the terminal display.
+1. Creating the Experiment4 working directory
+The cd command changes the current working directory. The mkdir -p command creates the requested directory if it does not already exist. The pwd command displays the absolute path of the current working directory. A separate directory named Experiment4 was created for this practical.
+cd ~/FCS
+mkdir -p Experiment4
+cd Experiment4
+pwd
+Figure 1: Creating the Experiment4 directory and verifying its location.
+2. Checking user identity and terminal session
+The whoami command displays the username of the current effective user. The id command displays the user's UID, primary GID and supplementary group memberships. The who command lists logged-in user sessions; in this terminal environment it returned no session rows. The tty command displays the file name of the terminal connected to standard input.
+whoami
+id
+who
+tty
+Figure 2: Displaying the current username, user and group IDs, session information and terminal device.
+3. Displaying system and memory information
+The uname command displays the operating-system or kernel name. The -a option prints available system details such as kernel release, version, machine architecture and operating-system information. The hostname command displays the system's network host name. The free -h command reports memory and swap usage in human-readable units. The date command displays the current system date and time.
+uname
+uname -a
+hostname
+free -h
+date
+Figure 3: Displaying kernel details, hostname, memory usage and system date.
+4. Displaying uptime, date and calendar
+The uptime command reports how long the system has been running, the number of logged-in users and the system load averages. The date command displays the current date and time. The cal command displays a calendar for the current month, while cal 11 2026 displays the calendar for November 2026.
+uptime
+date
+cal
+cal 11 2026
+Figure 4: Displaying system uptime, date and monthly calendars.
+5. Using administrative privileges and su help
+The sudo command runs an authorized command with elevated privileges after authentication. The whoami command executed with sudo displayed root, confirming elevated execution. The sudo -l command lists commands the current user is permitted to run through sudo. The su --help command displays the usage and available options for switching to another user.
+sudo whoami
+sudo -l
+su --help
+Figure 5: Verifying sudo execution, listing sudo privileges and viewing su usage information.
+6. Switching user for a command and using built-in help
+The sudo su -c command runs a single command through the su utility with elevated privileges; here, whoami displayed root. The help command displays documentation for shell built-ins. The help cd command shows the syntax, description and options of the cd built-in.
+sudo su -c whoami
+help cd
+Figure 6: Running whoami through sudo su -c and viewing the built-in help for cd.
+7. Viewing command history and history help
+The history command displays previously executed shell commands with their history numbers. Supplying a number limits the display to the most recent entries; history 5 displays the last five commands. The help history command provides documentation for the shell's history built-in. The head -15 filter limits the displayed help text to its first 15 lines so the output remains readable.
+history 5
+help history | head -15
+Figure 7: Displaying the five most recent commands and the first 15 lines of history help.
+8. Reading manual pages using man
+The man command opens the manual page for a command. A manual page commonly includes the command name, synopsis, description and available options. The man date command opens the manual page for the date utility. The q key exits the manual viewer and returns to the terminal.
+man date
+Figure 8: Viewing the date command manual page.
+After reviewing the manual page, the q key was pressed to exit the viewer.
+Figure 9: Returning to the terminal after exiting the date manual page.
+9. Viewing system operation command options
+The reboot utility is used to restart the system. Its --help option displays usage information and available options without restarting the machine. The clear utility clears the terminal display. In this environment, clear --help returned an invalid-option message followed by the command's usage and options; this output was recorded as displayed.
+reboot --help
+clear --help
+Figure 10: Displaying reboot options and the usage response returned by clear --help.
+10. Clearing the terminal and checking recent history
+The clear command clears the visible terminal screen; it does not delete files or erase the shell's command history. The history command was then combined with tail -5 to display the five most recent history entries and verify that the clear command had been executed.
+clear
+history | tail -5
+Figure 11: Verifying the clear command through the five most recent shell history entries.
+
+STEPS
+1. Created the Experiment4 working directory and verified its path using pwd.
+2. Used whoami and id to inspect the current user and group information.
+3. Executed who to check logged-in sessions and tty to identify the current terminal device.
+4. Used uname, uname -a and hostname to display operating-system and host information.
+5. Used free -h to inspect memory and swap usage.
+6. Displayed system uptime, the current date and calendars using uptime, date and cal.
+7. Used sudo whoami and sudo -l to inspect elevated command execution and available sudo privileges.
+8. Viewed the su command usage and executed a single command through sudo su -c.
+9. Used help cd and help history to view shell built-in documentation.
+10. Displayed recent commands using history 5 and history | tail -5.
+11. Opened the date manual page using man date and exited using q.
+12. Viewed reboot and clear usage information without restarting the virtual machine, then executed clear.
+
+PROGRAM OUTPUT
+The commands executed and displayed the requested user and system information. whoami displayed the current username, id displayed UID, GID and group memberships, and tty displayed the terminal device. The who command produced no session rows in the current environment. uname and hostname displayed kernel and host details, free -h displayed memory and swap usage, and uptime, date and cal displayed system running time and calendar information. sudo whoami and sudo su -c whoami demonstrated elevated command execution. The help, history and man commands displayed command documentation and recent command history. The reboot --help command displayed reboot options without restarting the system. The clear command cleared the terminal display.
+
+RESULT
+Successfully executed and studied basic Linux user-status and system-information commands, user privilege commands, help and history utilities, manual pages, and safe command usage information for reboot and clear.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 5
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 5 — DETAILED EXPLANATION
+
+Title: Process Management in Linux
+
+
+AIM
+To study and execute Linux process-management commands to view running processes, identify process IDs, monitor system activity, manage foreground and background jobs, change process priorities, inspect process relationships, and terminate processes.
+
+THEORY
+A process is a running instance of a program. Linux assigns each process a process ID (PID) and maintains information such as its parent process ID (PPID), owner, state, CPU usage and memory usage. The ps and top commands display process information, while pgrep and pidof help identify processes. Linux shells also support background jobs and job-control commands such as jobs, fg and bg. Process priorities can be adjusted using nice and renice. Commands such as pstree, kill and killall help inspect process relationships and manage process execution.
+1. Creating the working directory
+A separate directory named Experiment5 was created inside the FCS folder. The pwd command confirmed the current working directory.
+cd ~/FCS
+mkdir -p Experiment5
+cd Experiment5
+pwd
+Figure 1: Creating the Experiment5 directory and verifying its path.
+2. Displaying processes using ps
+The ps command displays processes associated with the current terminal. The -f option shows a full-format listing, while -e selects all processes. The head command limits the displayed output so that it can be viewed clearly in the terminal.
+ps
+ps -f
+ps -e | head -20
+ps -ef | head -10
+Figure 2: Viewing current-terminal processes and a sample of the system process list.
+Figure 3: Displaying full-format process information for the first ten system processes.
+3. Monitoring processes using top
+The top command displays a live, continuously updated view of system processes. It includes system uptime, load average, task counts, CPU usage, memory usage and a process table. The command was used to observe active processes and resource consumption.
+top
+Figure 4: Live process and system-resource monitoring using top.
+4. Finding processes using pgrep and pidof
+The pgrep command searches for processes by name and displays their PIDs. The pidof command returns the PID of a running program. The ps -C option selects processes by command name.
+pgrep bash
+pgrep gnome-shell
+pidof systemd
+ps -C bash -f
+Figure 5: Identifying processes using pgrep, pidof and ps -C.
+5. Starting and terminating a background process
+Appending an ampersand (&) to a command starts it in the background and returns control to the shell. The shell displays a job number and PID. The special parameter $! stores the PID of the most recently started background process. The ps command was used to inspect the process, and kill was used to terminate it.
+sleep 300 &
+echo $!
+ps -p $! -f
+kill $!
+ps -p $!
+Figure 6: Starting a sleep process in the background, checking its PID and terminating it.
+6. Changing process priority using nice and renice
+Linux uses a nice value to influence the scheduling priority of a process. The nice command starts a process with a specified nice value, while renice changes the nice value of an existing process. A higher nice value generally means a lower scheduling priority.
+nice -n 10 sleep 300 &
+echo $!
+ps -o pid,ni,pri,cmd -p $!
+renice 15 -p $!
+ps -o pid,ni,pri,cmd -p $!
+kill $!
+Figure 7: Starting a process with nice, changing its priority with renice and terminating it.
+7. Managing foreground and background jobs
+The jobs command lists jobs started from the current shell. The fg command brings a background or stopped job to the foreground, while Ctrl+Z suspends a foreground job. The bg command resumes a stopped job in the background. The kill command can terminate a job using its job specification.
+sleep 200 &
+jobs
+jobs -l
+fg %1
+Press Ctrl+Z to suspend the foreground job, then continue it in the background:
+bg
+jobs -l
+kill %1
+jobs.
+Figure 9: Terminating the remaining job and verifying the shell job list.
+8. Viewing process relationships using pstree
+The pstree command displays running processes in a tree structure, showing parent-child relationships. The -p option includes process IDs. The output was limited with head to keep the tree readable. The -s option displays the ancestors of the specified process; $$ represents the current shell's PID.
+pstree -p | head -20
+pstree -p -s $$
+Figure 10: Displaying a portion of the process tree with process IDs.
+Figure 11: Displaying the ancestor process chain of the current shell.
+9. Searching for a process and counting processes
+The pgrep -a option displays matching process IDs along with their command lines. The ps command can list processes without a header, and wc -l counts the resulting lines to provide a process count.
+pgrep -a bash
+ps -e --no-headers | wc -l
+Figure 12: Finding the bash process and counting the system processes.
+10. Reviewing process and system-resource information
+The ps -eo command selects the process fields to display, including PID, PPID, user, process state and command name. The --sort option sorts processes by CPU usage. The free -h command displays memory and swap information in human-readable units, while uptime reports system uptime, logged-in users and load averages.
+ps -eo pid,ppid,user,stat,comm | head -15
+ps -eo comm,%cpu,%mem --sort=-%cpu | head -10
+free -h
+uptime
+Figure 13: Reviewing process details, CPU and memory usage, available memory and system uptime.
+11. Terminating processes by name
+The killall command sends a termination signal to processes matching a specified name. A sleep process was started in the background, located using pgrep, terminated using killall, and checked again to verify that no matching sleep process remained.
+sleep 300 &
+pgrep -a sleep
+killall sleep
+pgrep -a sleep
+Figure 14: Terminating the sleep process using killall and verifying that it is no longer running.
+
+STEPS
+1. Created the Experiment5 working directory and verified its location using pwd.
+2. Displayed current-terminal and system-wide processes using ps and its options.
+3. Monitored live process activity and system resources using top.
+4. Identified processes using pgrep, pidof and ps -C.
+5. Started a background sleep process, checked its PID and terminated it using kill.
+6. Started a process with nice, changed its priority using renice and terminated it.
+7. Managed shell jobs using jobs, jobs -l, fg, Ctrl+Z, bg and kill.
+8. Viewed process relationships and the current shell's ancestry using pstree.
+9. Located the bash process and counted system processes using pgrep and wc -l.
+10. Reviewed process details, CPU and memory usage, and system uptime.
+11. Terminated a process by name using killall and verified its termination.
+
+PROGRAM OUTPUT
+The commands displayed process information for the current terminal and the wider system. The top utility showed live process activity and system-resource statistics. pgrep, pidof and ps identified selected processes and their PIDs. Background processes were started and terminated successfully; nice and renice demonstrated process-priority changes. The jobs, fg and bg commands demonstrated foreground and background job control. pstree displayed process relationships. The ps, free and uptime commands provided process and system-resource information. Finally, killall terminated the sleep process, and the subsequent pgrep check returned no matching process.
+
+RESULT
+Successfully studied and executed Linux process-management commands for viewing, monitoring, identifying, prioritising and controlling processes, managing shell jobs, examining process relationships, and checking system-resource information.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 6
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 6 — DETAILED EXPLANATION
+
+Title: Linux Memory Management
+
+
+AIM
+To study Linux memory-management commands, understand memory statistics, demonstrate dynamic memory allocation using malloc() and sbrk(), and analyse how memory is allocated and utilized by running processes.
+
+THEORY
+Memory management in Linux involves tracking physical memory, virtual memory, and the memory used by individual processes. The free and vmstat commands report system memory statistics. In C, malloc() dynamically allocates memory from the heap and free() releases it. The sbrk() interface changes the program's data-segment break. Process memory information can also be examined through the /proc filesystem.
+1. Creating the Experiment 6 working directory
+A separate directory was created for this practical. The pwd command verified its location.
+cd ~/FCS
+mkdir -p Experiment6
+cd Experiment6
+pwd
+Figure 1: Creating the Experiment6 directory and verifying the working path.
+2. Viewing memory usage using free
+The free command displays total, used and available memory, including swap. Its options present the values in different units or refresh the statistics at a fixed interval.
+free
+free -h
+free -m
+free -g
+free -s 2
+The periodic display was stopped using Ctrl+C after observing multiple updates.
+Figure 2: Displaying memory statistics in default, human-readable, MB and GB formats, and periodic updates.
+3. Monitoring virtual memory statistics using vmstat
+The vmstat command reports process, memory, swap, input/output, system and CPU statistics. The -s option displays a summary, -a reports active and inactive memory, and interval/count arguments control repeated sampling.
+vmstat
+vmstat -s
+vmstat -a
+vmstat 2 3
+Figure 3: Viewing virtual-memory statistics, the memory summary, active/inactive memory and three timed samples.
+4. Dynamic memory allocation using malloc()
+The malloc() function allocates a requested number of bytes dynamically and returns a pointer to the allocated block. The program checks for a NULL pointer before using the memory. After storing and displaying five integer values, free() releases the block.
+nano malloc_demo.c
+The following C program was entered in the editor:
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+int *ptr, n, i;
+printf("Enter number of elements: ");
+scanf("%d", &n);
+ptr = (int *)malloc(n * sizeof(int));
+if (ptr == NULL) { printf("Memory allocation failed!"); return 1; }
+for (i = 0; i < n; i++) ptr[i] = (i + 1) * 10;
+printf("Allocated memory successfully.\n");
+for (i = 0; i < n; i++) printf("%d ", ptr[i]);
+free(ptr);
+printf("\nMemory released successfully.\n");
+return 0;
+}
+Figure 4: The malloc_demo.c program entered in the Nano editor.
+4. Dynamic memory allocation using malloc() (continued)
+The source file was compiled with GCC and executed. The input value 5 requested space for five integers.
+gcc malloc_demo.c -o malloc_demo
+./malloc_demo
+Figure 5: Successful compilation and execution of malloc_demo.c with five integer elements.
+5. Changing the program break using sbrk()
+The sbrk() system call interface changes the program break, which marks the end of the process data segment. Calling sbrk(0) obtains the current break. The program then requests an increase of 4096 bytes and obtains the break again to show the change.
+nano sbrk_demo.c
+The following C program was entered:
+#include <stdio.h>
+#include <unistd.h>
+int main() {
+void *initial, *after;
+initial = sbrk(0);
+printf("Initial program break: %p\n", initial);
+sbrk(4096);
+after = sbrk(0);
+printf("Program break after allocation: %p\n", after);
+return 0;
+}
+Figure 6: The sbrk_demo.c program showing the initial and updated program break.
+gcc sbrk_demo.c -o sbrk_demo
+./sbrk_demo
+Figure 7: Successful compilation and execution showing the changed program break.
+6. Analysing memory usage of running processes
+Linux exposes system and process information through the /proc virtual filesystem. RSS (Resident Set Size) indicates the resident physical memory used by a process, while VSZ (Virtual Memory Size) represents its virtual address-space size. The following commands inspect memory-consuming processes, system memory and the current shell.
+ps aux --sort=-%mem | head -10
+ps -o pid,comm,rss,vsz,%mem -p $$
+cat /proc/meminfo | head -15
+cat /proc/$$/status | grep -E 'Name|VmSize|VmRSS|VmData'
+Figure 8: Inspecting process memory use, RSS and VSZ, system memory information and shell memory status.
+7. Analysing memory allocation and utilization
+A C program was created to allocate one million integers dynamically. It reads VmRSS from /proc/self/status before allocation and after allocating and touching the memory with memset(). Reading /proc/self/status directly ensures that the measurement belongs to the program itself. The allocated memory is then released with free().
+nano memory_analysis.c
+The corrected program uses fopen(), fgets() and strncmp() to read the VmRSS line from /proc/self/status.
+Figure 9: Corrected memory_analysis.c program reading its own resident memory information.
+The program was compiled and executed to compare resident memory before and after dynamic allocation.
+gcc memory_analysis.c -o memory_analysis
+./memory_analysis
+Figure 10: Output showing VmRSS before allocation, after touching 4,000,000 allocated bytes, and successful memory release.
+In this run, VmRSS increased from 1620 KB before allocation to 5720 KB after the allocated memory was written. The observed increase demonstrates that touching the allocated pages made them resident. The exact VmRSS values can vary between runs.
+
+STEPS
+1. Created the Experiment6 directory and verified the working path using pwd.
+2. Used free with different options to view memory and swap statistics in multiple units and at timed intervals.
+3. Used vmstat to inspect process, memory, swap, I/O and CPU statistics.
+4. Wrote and executed a C program using malloc() to allocate an array of integers and free() to release it.
+5. Wrote and executed a C program using sbrk() to display the program break before and after a 4096-byte increment.
+6. Inspected process and system memory using ps, /proc/meminfo and /proc/<PID>/status.
+7. Measured the program's resident memory before and after dynamically allocating and touching memory, then released the allocation.
+
+PROGRAM OUTPUT
+The free command displayed total, used, free, shared, buffer/cache and available memory. vmstat displayed virtual-memory, process, swap, I/O and CPU statistics. The malloc_demo program successfully allocated memory for five integers, displayed 10, 20, 30, 40 and 50, and released the allocated block. The sbrk_demo program displayed the initial program break and the changed break after requesting 4096 bytes. The process-inspection commands displayed memory statistics for running processes and the system. The corrected memory_analysis program reported VmRSS of 1620 KB before allocation and 5720 KB after allocating and touching 4,000,000 bytes, followed by successful release of the allocated memory.
+
+RESULT
+Successfully studied Linux memory-management commands and statistics, demonstrated dynamic memory allocation using malloc() and sbrk(), and analysed memory utilization by running processes through process information and the /proc filesystem.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 7
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 7 — DETAILED EXPLANATION
+
+Title: Version Control using Git and GitHub
+
+
+AIM
+To create and manage a local Git repository, track and record file changes, work with branches, merge changes, and synchronize a local repository with a remote GitHub repository using basic Git commands.
+
+THEORY
+Version control is a system for recording changes to files over time so that earlier versions can be reviewed and changes can be managed. Git is a distributed version-control system. A repository stores project files and commit history. The staging area allows selected changes to be prepared before a commit. Branches support separate lines of development, while merging combines changes. GitHub hosts remote Git repositories and allows local work to be shared and synchronized.
+1. Creating the working directory
+A separate directory was created for Experiment 7 and the working path was verified.
+cd ~/FCS
+mkdir -p Experiment7
+cd Experiment7
+pwd
+Figure 1: Creating the Experiment7 directory and confirming its path.
+2. Checking Git installation and configuration
+The Git version and global user configuration were checked. The status command was also run before initializing the repository.
+git --version
+git config --global --list
+git status
+git help
+Figure 2: Checking the installed Git version, global identity settings, initial status and Git help.
+2. Checking Git installation and configuration (continued)
+The remaining Git help output displayed common commands for creating repositories, tracking changes, viewing history and collaborating with remote repositories.
+Figure 3: Continuation of the Git help output showing common Git commands.
+3. Initializing a local Git repository
+The git init command created an empty repository in the Experiment7 directory. The repository status, current branch and hidden .git directory were then checked.
+git init
+git status
+git branch --show-current
+ls -la
+Figure 4: Initializing the repository and verifying the master branch and hidden .git directory.
+4. Creating sample files and checking repository status
+Two text files were created in the working directory. Their names and contents were displayed, and Git status identified them as untracked files.
+echo "This is my first Git file." > file1.txt
+echo "This is my second Git file." > file2.txt
+ls -l
+cat file1.txt file2.txt
+git status
+Figure 5: Creating file1.txt and file2.txt and viewing their untracked status.
+5. Staging files and inspecting staged changes
+The two files were added to the staging area. Git status, the cached diff and its summary were used to inspect the changes prepared for committing.
+git add file1.txt
+git add file2.txt
+git status
+git diff --cached
+git diff --cached --stat
+Figure 6: Staging both files and inspecting their contents and staged-change summary.
+6. Creating the initial commit and viewing history
+The staged files were recorded in the repository with an initial commit. The working-tree status, full commit information, compact history and commit summary were inspected.
+git commit -m "Initial commit"
+git status
+git log
+git log --oneline
+git show --stat
+Figure 7: Creating the initial commit and viewing the commit history and file summary.
+7. Modifying a tracked file
+A new line was appended to file1.txt. The file contents, repository status and unstaged difference were checked to observe how Git detects modifications.
+echo "This line was added later." >> file1.txt
+cat file1.txt
+git status
+git diff
+git diff --stat
+Figure 8: Modifying file1.txt and inspecting the unstaged difference.
+8. Staging and committing the modification
+The modified file was staged and committed with a descriptive message. The compact history showed the new commit, and the final status confirmed a clean working tree.
+git add file1.txt
+git status
+git commit -m "Update file1"
+git log --oneline
+git status
+Figure 9: Staging and committing the update to file1.txt.
+9. Creating and switching to a feature branch
+A new branch named feature was created. The branch list was displayed, and the working branch was changed from master to feature.
+git branch
+git branch feature
+git branch
+git switch feature
+git branch --show-current
+git status
+Figure 10: Creating the feature branch and switching the working directory to it.
+10. Creating and committing a file in the feature branch
+A new file named feature.txt was created while the feature branch was active. The file was staged and committed, and the branch list and commit history were displayed.
+echo "This file belongs to feature branch." > feature.txt
+git status
+git add feature.txt
+git commit -m "Add feature file"
+git log --oneline
+git branch
+Figure 11: Creating feature.txt and committing it on the feature branch.
+11. Comparing the contents of branches
+The master branch and feature branch were opened in turn. The directory listing and commit history showed that feature.txt existed on feature but was not present on master before merging.
+git switch master
+ls -l
+git log --oneline
+git switch feature
+ls -l
+git log --oneline
+Figure 12: Comparing files and commit history on master and feature.
+12. Merging the feature branch into master
+The master branch was selected and the feature branch was merged into it. Git performed a fast-forward merge. The resulting file, repository status and graph of all commits were checked.
+git switch master
+git merge feature
+git status
+ls -l
+cat feature.txt
+git log --oneline --graph --all
+Figure 13: Fast-forward merge of feature into master and verification of the merged file and history.
+13. Creating a remote GitHub repository
+A new public repository named Experiment7 was created on GitHub. The repository was left empty during creation because the project already had a local Git history. The HTTPS URL was copied for connecting the local repository.
+Remote repository: https://github.com/simratkamboj2610/Experiment7.git
+Figure 14: Newly created public GitHub repository and its HTTPS Quick setup URL.
+14. Connecting the local repository to GitHub
+The GitHub repository was added as the remote named origin. The remote fetch and push URLs were verified, the local branch was renamed to main, and repository status was checked.
+git remote add origin https://github.com/simratkamboj2610/Experiment7.git
+git remote -v
+git branch -M main
+git status
+Figure 15: Adding origin, verifying the remote URLs and renaming the local branch to main.
+15. Pushing commits to GitHub
+The local main branch and its commit history were uploaded to GitHub. The upstream option configured main to track origin/main.
+git push -u origin main
+Figure 16: Successful push of the local main branch to the GitHub remote.
+16. Verifying the remote repository and branch tracking
+The configured remote URLs, local branches and their tracking information were displayed. The commit history was inspected and Git status confirmed that main was up to date with origin/main and the working tree was clean.
+git remote -v
+git branch -vv
+git log --oneline --all --decorate
+git status
+Figure 17: Verifying origin, branch tracking, commit history and clean working-tree status.
+17. Verifying files on GitHub
+The remote GitHub repository was refreshed in a browser. The repository page displayed feature.txt, file1.txt and file2.txt on the main branch, confirming that the files had been uploaded.
+Figure 18: GitHub repository showing feature.txt, file1.txt and file2.txt on the main branch.
+
+STEPS
+1. Created the Experiment7 working directory and verified its location.
+2. Checked the Git installation and global configuration, then initialized a local repository.
+3. Created two sample files, staged them and inspected the staged changes.
+4. Committed the initial files, modified file1.txt and created a second commit.
+5. Created and switched to a feature branch, added feature.txt and committed the new file.
+6. Compared the master and feature branches and merged feature into master.
+7. Created a public GitHub repository, connected it as origin, renamed the local branch to main and pushed the commits.
+8. Verified remote tracking, commit history, clean working-tree status and the three uploaded files on GitHub.
+
+PROGRAM OUTPUT
+Git version and global configuration were displayed successfully. The local repository was initialized and the two sample files were tracked and committed. The modification to file1.txt was detected and committed as a second commit. A feature branch was created; feature.txt was committed on that branch and then merged into master using a fast-forward merge. A public GitHub repository named Experiment7 was created and configured as the remote origin. The local branch was renamed to main and pushed successfully. The final verification showed that main tracked origin/main, the working tree was clean, and feature.txt, file1.txt and file2.txt were visible in the GitHub repository.
+
+RESULT
+Successfully studied basic version-control operations using Git, including repository initialization, staging, commits, branch creation and switching, branch merging, and synchronization of a local repository with GitHub using a remote repository.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 8
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 8 — DETAILED EXPLANATION
+
+Title: Basic Linux Command-Line Operations for File Management
+
+
+AIM
+To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing, and obtaining command help through the terminal.
+
+THEORY
+The Linux command line provides a text-based interface for managing files and directories. Commands such as mkdir, touch, cp, mv and rm create, copy, move, rename and remove items. Commands including cd and pwd support directory navigation, while cat and wc display and count file contents. The find command searches directory trees. Linux also provides help options and manual pages, and utilities such as file, stat, du and df report file and storage information.
+1. Creating the Experiment 8 working directory
+The FCS folder was opened, a separate directory for Experiment 8 was created, and pwd was used to verify the working location.
+cd ~/FCS
+mkdir -p Experiment8
+cd Experiment8
+pwd
+Figure 1: Creating the Experiment8 directory and verifying its location.
+2. Creating directories and an empty file
+Two directories named Documents and Backup were created. The touch command created notes.txt, and ls options displayed the directory contents and detailed listing.
+mkdir -v Documents
+mkdir -v Backup
+touch notes.txt
+ls -l
+ls -la
+Figure 2: Creating Documents, Backup and notes.txt, then listing the directory contents.
+3. Navigating between directories
+The cd command was used to enter Documents, return to the parent directory, enter Backup and finally return to the home directory. The pwd command verified each location.
+cd Documents
+pwd
+cd ..
+cd Backup
+pwd
+cd ~
+pwd
+Figure 3: Demonstrating directory navigation with cd and verifying paths with pwd.
+4. Writing and viewing file contents
+Text was written to notes.txt using the redirection operator > and appended using >>. The cat command displayed the contents, cat -n added line numbers, and wc -l counted the lines.
+cd ~/FCS/Experiment8
+echo "Linux File Management Practical" > notes.txt
+echo "Learning basic Linux commands." >> notes.txt
+cat notes.txt
+cat -n notes.txt
+wc -l notes.txt
+Figure 4: Writing, appending, viewing and counting lines in notes.txt.
+5. Copying, moving and renaming files
+The cp command copied notes.txt into Documents. The original file was moved into Backup with mv and then renamed to renamed_notes.txt. Directory listings were used to verify each operation.
+cp notes.txt Documents/
+ls -l Documents/
+mv notes.txt Backup/
+ls -l Backup/
+mv Backup/notes.txt renamed_notes.txt
+ls -l
+Figure 5: Copying notes.txt, moving it to Backup and renaming it.
+6. Removing files and an empty directory
+The rm command removed the renamed file and the copied file. After Documents became empty, rmdir removed that directory. The final ls -la listing showed the remaining Backup directory.
+rm -v renamed_notes.txt
+ls -l
+rm -v Documents/notes.txt
+rmdir -v Documents
+ls -la
+Figure 6: Removing files and deleting the now-empty Documents directory.
+7. Searching for files and directories
+The find command searched for directories up to two levels deep, regular files and text files. The recursive ls -R command displayed the remaining directory structure.
+find . -maxdepth 2 -type d -print
+find . -type f -print
+find . -name "*.txt"
+ls -R
+Figure 7: Searching for directories and files with find and listing recursively.
+8. Obtaining command help and manual information
+The --help option displays command usage and options. The head command limited the output so the relevant help text could be captured in a practical screenshot.
+ls --help | head -10
+pwd --help | head -10
+Figure 8: Viewing shortened help output for ls and pwd.
+8. Obtaining command help and manual information (continued)
+The man command displayed the ls manual page, help cd displayed help for the shell built-in cd command, and whatis returned a one-line description of ls.
+man ls | head -10
+help cd | head -15
+whatis ls
+Figure 9: Viewing the ls manual, built-in cd help and the whatis description.
+9. Inspecting file and filesystem information
+The file command identified Backup as a directory. stat displayed metadata and timestamps, du reported directory disk usage, and df displayed available filesystem space.
+file Backup
+stat Backup
+du -sh Backup
+df -h .
+Figure 10: Inspecting directory type, metadata, disk usage and filesystem space.
+10. Changing and restoring directory permissions
+The ls -ld command displayed Backup permissions. chmod 700 restricted access to the owner, and chmod 755 restored owner read/write/execute permissions with read/execute permissions for group and others.
+ls -ld Backup
+chmod 700 Backup
+ls -ld Backup
+chmod 755 Backup
+ls -ld Backup
+Figure 11: Changing Backup permissions to 700 and restoring them to 755.
+11. Final directory verification
+The find, ls, pwd and du commands were used for a final check of the directory structure, remaining entries, current path and total directory usage.
+find . -maxdepth 2 -type d -print
+ls -la
+pwd
+du -sh .
+Figure 12: Final verification of the Experiment8 directory and its disk usage.
+
+STEPS
+1. Created the Experiment8 working directory and verified its path.
+2. Created Documents and Backup directories and an empty notes.txt file.
+3. Navigated between directories using cd and verified locations using pwd.
+4. Wrote and appended text to notes.txt, displayed its contents and counted its lines.
+5. Copied, moved and renamed files using cp and mv.
+6. Removed files using rm and deleted an empty directory using rmdir.
+7. Searched for files and directories using find and displayed the directory tree using ls -R.
+8. Obtained command usage and documentation using --help, man, help and whatis.
+9. Inspected directory metadata and storage information using file, stat, du and df.
+10. Changed directory permissions using chmod and restored the original 755 permission setting.
+11. Verified the final directory structure, working path and disk usage.
+
+PROGRAM OUTPUT
+The Experiment8 directory and its subdirectories were created successfully. File creation, writing, appending, viewing, copying, moving, renaming and deletion operations were demonstrated. Directory navigation and file searching commands returned the expected paths and listings. Help and manual commands displayed documentation. File metadata and disk usage were inspected, and Backup permissions were changed to 700 and restored to 755. The final working directory was /home/simrat/FCS/Experiment8.
+
+RESULT
+Successfully learned and executed basic Linux command-line operations for file management, directory navigation, file viewing, searching, permission management and obtaining command help.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 9
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 9 — DETAILED EXPLANATION
+
+Title: Creating and Managing a GitHub Repository and Synchronizing Local and Remote Repositories
+
+
+AIM
+To create and manage a GitHub repository and synchronize local and remote repositories using basic Git commands.
+
+THEORY
+Git is a distributed version-control system that records changes to project files. A local repository stores files and commit history, while GitHub hosts remote repositories. The remote named origin connects a local repository to its GitHub counterpart. The push command uploads local commits, clone creates a local copy of a remote repository, pull downloads and integrates remote changes, and fetch updates remote-tracking information without changing the working files.
+1. Creating the Experiment 9 working directory
+A separate directory was created under FCS and pwd verified the working location.
+cd ~/FCS
+mkdir -p Experiment9
+cd Experiment9
+pwd
+Figure 1: Creating the Experiment9 working directory.
+2. Initializing a local Git repository
+The installed Git version was checked, a new repository was initialized, and its initial status and branch were displayed.
+git --version
+git init
+git status
+git branch --show-current
+Figure 2: Checking Git, initializing the repository and verifying its initial branch.
+3. Verifying the existing Git identity configuration
+The global Git username and email configured earlier were reused. The configuration list and repository status were checked to confirm that the identity settings were available in the new repository.
+git config --global user.name
+git config --global user.email
+git config --list
+git status
+Figure 3: Verifying the existing global Git username, email and configuration.
+4. Creating and committing a README file
+A README.md file was created with a heading, staged and committed. The compact commit history was displayed to verify the initial commit.
+echo "# Experiment 9 GitHub Practical" > README.md
+git add README.md
+git commit -m "Add README"
+git log --oneline
+Figure 4: Creating README.md and recording the initial local commit.
+5. Creating a remote GitHub repository
+A new public GitHub repository named Experiment9 was created. The repository was left without an automatically generated README because the local repository already contained its own README and commit history. The HTTPS remote URL was copied from the Quick setup section.
+Remote repository: https://github.com/simratkamboj2610/Experiment9.git
+Figure 5: Creating the public Experiment9 repository and viewing its HTTPS URL.
+6. Connecting the local repository to GitHub
+The remote URL was added under the name origin. The fetch and push URLs were verified, the local branch was renamed to main, and the repository status was checked.
+git remote add origin https://github.com/simratkamboj2610/Experiment9.git
+git remote -v
+git branch -M main
+git status
+Figure 6: Adding origin, verifying remote URLs and renaming the branch to main.
+7. Pushing local commits to GitHub
+The local main branch was uploaded to the remote repository. The -u option configured the local main branch to track origin/main.
+git push -u origin main
+Figure 7: Successfully pushing the local main branch to GitHub.
+8. Verifying remote synchronization
+The remote URLs, branch tracking information, commit history and working-tree status were checked. The local main branch was up to date with origin/main.
+git remote -v
+git branch -vv
+git log --oneline --all --decorate
+git status
+Figure 8: Verifying the remote, branch tracking, commit history and clean status.
+9. Cloning the remote repository
+The local working directory was moved to the FCS folder. The GitHub repository was cloned into a separate directory named Experiment9_Clone. The downloaded files and repository status were verified.
+cd ~/FCS
+git clone https://github.com/simratkamboj2610/Experiment9.git Experiment9_Clone
+cd Experiment9_Clone
+ls -la
+git status
+Figure 9: Cloning Experiment9 into Experiment9_Clone and verifying the downloaded README.
+10. Making a change directly on GitHub
+README.md was opened in the GitHub browser interface and edited by adding the line 'This change was made directly on GitHub.' The change was committed with the message 'Update README on GitHub'.
+Figure 10: Updated README.md on GitHub after committing the remote change.
+11. Pulling remote changes into the cloned repository
+The cloned repository status was checked before using git pull origin main. The README contents and recent commit history were then displayed to confirm that the remote update had been downloaded and integrated.
+cd ~/FCS/Experiment9_Clone
+git status
+git pull origin main
+cat README.md
+git log --oneline -3
+Figure 11: Pulling the GitHub README update into the local clone and viewing the new contents.
+12. Fetching and comparing remote changes
+The git fetch command refreshed remote-tracking information. Git status, git diff and the decorated commit history were used to verify that the local branch and origin/main referred to the same latest commit and had no differences.
+git fetch origin
+git status
+git diff origin/main
+git log --oneline --decorate -3
+Figure 12: Fetching remote information and confirming there are no differences from origin/main.
+13. Verifying the GitHub commit history
+The commit history for README.md was opened on GitHub. It displayed the initial 'Add README' commit and the later 'Update README on GitHub' commit, confirming that the remote modification was recorded successfully.
+Figure 13: GitHub commit history showing Add README and Update README on GitHub (9103b08).
+
+STEPS
+1. Created the Experiment9 working directory and initialized a local Git repository.
+2. Verified the existing global Git username and email configuration.
+3. Created README.md, staged it and recorded the initial commit.
+4. Created a public GitHub repository named Experiment9.
+5. Added the GitHub repository as origin, renamed the local branch to main and pushed the initial commit.
+6. Verified the remote URL, upstream tracking branch, commit history and clean working tree.
+7. Cloned the remote repository into a separate local directory named Experiment9_Clone.
+8. Edited README.md directly on GitHub and committed the remote change.
+9. Used git pull origin main to download and integrate the GitHub change into the local clone.
+10. Used git fetch origin, git status and git diff to verify synchronization between main and origin/main.
+11. Viewed the GitHub commit history to confirm both commits.
+
+PROGRAM OUTPUT
+The local Experiment9 repository was initialized and the README file was committed. A public GitHub repository was connected as origin, and the local main branch was pushed successfully. The repository was cloned into Experiment9_Clone. A change made directly to README.md on GitHub was committed as 'Update README on GitHub' (9103b08). The git pull command integrated the remote change into the local clone. Finally, git fetch and git diff confirmed that the local main branch and origin/main were synchronized with no differences and a clean working tree.
+
+RESULT
+Successfully created and managed a GitHub repository and demonstrated synchronization between local and remote repositories using Git commands including remote, push, clone, pull and fetch.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 10
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 10 — DETAILED EXPLANATION
+
+Title: Cloud Computing Service Models Using an AWS EC2 Instance
+
+
+AIM
+To understand the IaaS, PaaS and SaaS cloud service models and perform a basic Linux activity on an AWS EC2 virtual machine.
+
+THEORY
+Cloud computing provides computing resources and applications over a network. The customer can request services when needed, while the provider operates the underlying cloud infrastructure.
+Infrastructure as a Service (IaaS) provides virtual machines, storage and networks. The customer manages the guest operating system and applications. The AWS EC2 Ubuntu instance used in this practical is an IaaS example.
+Platform as a Service (PaaS) provides a managed platform for building and deploying applications, such as Google App Engine or Microsoft Azure App Service. Software as a Service (SaaS) provides a complete application over the Internet, such as Google Docs or Gmail.
+Cloud deployment models include public, private, community and hybrid cloud. This activity uses a public cloud instance. The service models differ by how much of the software stack the provider manages.
+1. Verifying the AWS cloud virtual machine
+The Ubuntu terminal was opened from the AWS EC2 instance. The system details identify the Ubuntu guest, Amazon EC2 hardware and Amazon virtualization environment.
+Figure 1: Verifying the AWS EC2 Ubuntu environment with hostnamectl, whoami, pwd and ip -brief addr.
+2. Performing a basic IaaS terminal activity
+A working directory and text file were created on the cloud virtual machine. The file was then read back from the terminal.
+Figure 2: Creating cloudlab/test.txt and displaying the Hello Cloud message.
+
+STEPS
+1. Opened the AWS EC2 Ubuntu terminal.
+2. Verified the operating system, logged-in user, working directory and network interface.
+3. Created the cloudlab directory and entered it.
+4. Wrote Hello Cloud to test.txt and displayed the file contents.
+5. Compared IaaS with the PaaS and SaaS examples described in the theory.
+
+PROGRAM OUTPUT
+The AWS terminal identified an Ubuntu 26.04.1 LTS system on Amazon EC2. The logged-in user was ubuntu. The cloudlab directory and test.txt file were created, and the terminal displayed Hello Cloud. PaaS and SaaS were distinguished by the level of application and infrastructure managed by the provider.
+
+RESULT
+The IaaS cloud model was demonstrated through an AWS EC2 Ubuntu virtual machine. Basic Linux commands were used to create and display a file, while PaaS and SaaS were compared using the examples in the lab manual.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 11
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 11 — DETAILED EXPLANATION
+
+Title: Creating and Configuring an AWS Cloud Virtual Machine
+
+
+AIM
+To create and configure a cloud-based Ubuntu virtual machine and perform basic Linux operations on the instance.
+
+THEORY
+A virtual machine is a software-based computer that runs on a physical host. A cloud VM is hosted in a provider data center and is accessed remotely over a network. AWS EC2 supplies the virtual compute instance; Ubuntu runs as the guest operating system.
+After connecting to the instance, Linux commands can be used to manage files and inspect the user, memory, storage and OS details. Commands such as free -h and df -h report current resource information, which can vary during the session.
+1. Performing basic Linux file operations
+The terminal was used to check the home directory, create a working folder, write a file and display its contents.
+Figure 1: Creating a working directory and displaying a text file on the AWS VM.
+2. Checking user, memory, storage and operating system
+The following commands were run on the AWS Ubuntu instance: whoami, free -h, df -h and uname -a.
+Figure 2: User identity, memory usage, filesystem capacity and Linux kernel details.
+
+STEPS
+1. Opened the configured AWS EC2 instance terminal.
+2. Created a cloudlab directory and entered it.
+3. Created test.txt and verified its contents with cat.
+4. Checked the logged-in user with whoami.
+5. Checked memory with free -h and disk space with df -h.
+6. Displayed the Ubuntu kernel and system information with uname -a.
+
+PROGRAM OUTPUT
+The instance terminal showed the user ubuntu and the Linux kernel 7.0.0-1018-aws. The displayed memory, swap and disk figures were obtained from the running VM. The cloudlab file operation completed and the expected text was displayed.
+
+RESULT
+The AWS Ubuntu virtual machine was accessed successfully and used for basic file, user, memory, disk and operating-system checks.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 12
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 12 — DETAILED EXPLANATION
+
+Title: Understanding Virtualization Using an AWS EC2 Virtual Machine
+
+
+AIM
+To understand virtualization by verifying and using the Ubuntu virtual machine provided through AWS EC2.
+
+THEORY
+Virtualization allows a physical host to run isolated virtual machines. Each VM is presented with virtual CPU, memory, storage and network resources, and runs a guest operating system. A hypervisor or cloud virtualization layer manages the relationship between the guest VM and physical host hardware.
+For this activity, the virtual machine was created as an AWS EC2 instance, as instructed by the teacher. Ubuntu runs inside the instance. The hostnamectl output identifies the chassis as a VM and the virtualization environment as amazon; systemd-detect-virt also reports amazon.
+This practical uses the AWS instance for its virtualization evidence. The teacher manual also describes a local VirtualBox workflow; that workflow is a separate host-based setup.
+1. Inspecting the virtual machine environment
+The system information and virtualization detector were used to verify that the Ubuntu system is running as an Amazon virtual machine.
+Figure 1: hostnamectl shows the Amazon EC2 chassis and Amazon virtualization environment.
+Figure 2: systemd-detect-virt identifies the virtualization environment as amazon.
+2. Using the guest operating system
+Linux file commands were executed inside the AWS Ubuntu guest. The directory and file activity demonstrates that the guest operating system is usable independently of the provider console.
+Figure 3: Basic Linux file operations performed inside the virtual machine.
+
+STEPS
+1. Opened the AWS EC2 Ubuntu virtual machine terminal.
+2. Ran hostnamectl to inspect the guest system and virtualization details.
+3. Ran systemd-detect-virt and observed the amazon result.
+4. Created a directory and text file inside the guest operating system.
+5. Displayed the file contents to verify successful execution.
+
+PROGRAM OUTPUT
+The system information reported an Ubuntu guest on Amazon EC2, and systemd-detect-virt returned amazon. Basic file operations ran successfully inside the guest.
+
+RESULT
+Virtualization was verified on the AWS EC2 Ubuntu virtual machine, and Linux commands were executed inside its guest operating system.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
+
+========================================================================
+EXPERIMENT 13
+========================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 13 — DETAILED EXPLANATION
+
+Title: Monitoring Computer System Performance in Linux
+
+
+AIM
+To analyze computer system performance by monitoring CPU utilization, memory usage, disk activity and running processes with top, htop, vmstat, iostat and free.
+
+THEORY
+Linux performance tools report different views of system activity. top and htop display running processes and resource use. free reports RAM and swap totals. vmstat summarizes process, memory, paging, block I/O and CPU activity. iostat reports CPU and storage-device I/O statistics.
+The sysstat package provides iostat, and htop may need to be installed. Values depend on workload and are a snapshot of the AWS Ubuntu VM during this practical.
+1. Installing and checking monitoring utilities
+The package list was updated and htop and sysstat were requested. The terminal reported that both packages were already installed.
+Figure 1: Updating package metadata and checking htop and sysstat availability.
+2. Monitoring memory, virtual memory and disk activity
+free -h displayed readable memory figures, vmstat 1 3 produced three one-second samples, and iostat -d 1 2 displayed device transfer statistics.
+Figure 2: Memory, vmstat and disk I/O results from the AWS Ubuntu instance.
+3. Monitoring processes with top
+top was opened to inspect load average, CPU idle time, memory and active processes. The command was exited by pressing q.
+Figure 3: Live process and resource information displayed by top.
+4. Interactive process monitoring with htop
+htop displayed CPU meters, memory use, process information and system load. The interactive display was exited by pressing F10.
+Figure 4: CPU, memory and process view displayed by htop.
+
+STEPS
+1. Updated the Ubuntu package list and checked htop and sysstat availability.
+2. Used free -h to inspect total, used and available memory and swap.
+3. Used vmstat 1 3 to observe process, memory, I/O and CPU samples.
+4. Used iostat -d 1 2 to inspect disk transfer activity.
+5. Used top to inspect CPU, memory, load average and running processes.
+6. Used htop for an interactive view of CPU, memory and process information.
+
+PROGRAM OUTPUT
+The AWS Ubuntu instance reported approximately 908 MiB of memory, with about 570 MiB available in the captured sample and no swap configured. vmstat and iostat displayed system and device activity. top and htop showed a lightly loaded two-CPU instance and its running processes.
+
+RESULT
+Computer-system performance was examined using free, vmstat, iostat, top and htop. The commands provided memory, CPU, disk activity and process information for the AWS Ubuntu VM.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

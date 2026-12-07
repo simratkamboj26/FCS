@@ -1,0 +1,35 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 12 — DETAILED EXPLANATION
+
+Title: Understanding Virtualization Using an AWS EC2 Virtual Machine
+
+
+AIM
+To understand virtualization by verifying and using the Ubuntu virtual machine provided through AWS EC2.
+
+THEORY
+Virtualization allows a physical host to run isolated virtual machines. Each VM is presented with virtual CPU, memory, storage and network resources, and runs a guest operating system. A hypervisor or cloud virtualization layer manages the relationship between the guest VM and physical host hardware.
+For this activity, the virtual machine was created as an AWS EC2 instance, as instructed by the teacher. Ubuntu runs inside the instance. The hostnamectl output identifies the chassis as a VM and the virtualization environment as amazon; systemd-detect-virt also reports amazon.
+This practical uses the AWS instance for its virtualization evidence. The teacher manual also describes a local VirtualBox workflow; that workflow is a separate host-based setup.
+1. Inspecting the virtual machine environment
+The system information and virtualization detector were used to verify that the Ubuntu system is running as an Amazon virtual machine.
+Figure 1: hostnamectl shows the Amazon EC2 chassis and Amazon virtualization environment.
+Figure 2: systemd-detect-virt identifies the virtualization environment as amazon.
+2. Using the guest operating system
+Linux file commands were executed inside the AWS Ubuntu guest. The directory and file activity demonstrates that the guest operating system is usable independently of the provider console.
+Figure 3: Basic Linux file operations performed inside the virtual machine.
+
+STEPS
+1. Opened the AWS EC2 Ubuntu virtual machine terminal.
+2. Ran hostnamectl to inspect the guest system and virtualization details.
+3. Ran systemd-detect-virt and observed the amazon result.
+4. Created a directory and text file inside the guest operating system.
+5. Displayed the file contents to verify successful execution.
+
+PROGRAM OUTPUT
+The system information reported an Ubuntu guest on Amazon EC2, and systemd-detect-virt returned amazon. Basic file operations ran successfully inside the guest.
+
+RESULT
+Virtualization was verified on the AWS EC2 Ubuntu virtual machine, and Linux commands were executed inside its guest operating system.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.

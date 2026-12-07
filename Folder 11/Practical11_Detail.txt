@@ -1,0 +1,34 @@
+FUNDAMENTALS OF COMPUTER SCIENCE
+PRACTICAL 11 — DETAILED EXPLANATION
+
+Title: Creating and Configuring an AWS Cloud Virtual Machine
+
+
+AIM
+To create and configure a cloud-based Ubuntu virtual machine and perform basic Linux operations on the instance.
+
+THEORY
+A virtual machine is a software-based computer that runs on a physical host. A cloud VM is hosted in a provider data center and is accessed remotely over a network. AWS EC2 supplies the virtual compute instance; Ubuntu runs as the guest operating system.
+After connecting to the instance, Linux commands can be used to manage files and inspect the user, memory, storage and OS details. Commands such as free -h and df -h report current resource information, which can vary during the session.
+1. Performing basic Linux file operations
+The terminal was used to check the home directory, create a working folder, write a file and display its contents.
+Figure 1: Creating a working directory and displaying a text file on the AWS VM.
+2. Checking user, memory, storage and operating system
+The following commands were run on the AWS Ubuntu instance: whoami, free -h, df -h and uname -a.
+Figure 2: User identity, memory usage, filesystem capacity and Linux kernel details.
+
+STEPS
+1. Opened the configured AWS EC2 instance terminal.
+2. Created a cloudlab directory and entered it.
+3. Created test.txt and verified its contents with cat.
+4. Checked the logged-in user with whoami.
+5. Checked memory with free -h and disk space with df -h.
+6. Displayed the Ubuntu kernel and system information with uname -a.
+
+PROGRAM OUTPUT
+The instance terminal showed the user ubuntu and the Linux kernel 7.0.0-1018-aws. The displayed memory, swap and disk figures were obtained from the running VM. The cloudlab file operation completed and the expected text was displayed.
+
+RESULT
+The AWS Ubuntu virtual machine was accessed successfully and used for basic file, user, memory, disk and operating-system checks.
+
+Note: The editable Word practical contains the original page layout and screenshots. This text file provides the written explanation and command text.
